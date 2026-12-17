@@ -1,0 +1,318 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		117124498FBF540FFD42132C /* HeatSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 229183C2B0245F116382EC2C /* HeatSettings.swift */; };
+		1B2F371D7D7BD84C5FA83AAA /* KeepAwake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26910E403B21DD20F166134B /* KeepAwake.swift */; };
+		1FA86114BE27E76707FD9F05 /* PeakControlApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813C8EB1F56B9938D312FD4E /* PeakControlApp.swift */; };
+		74FA337B5E7AE3FBF55F47FC /* PeakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B174BB7EAAC28E72FAAF288E /* PeakView.swift */; };
+		7CF82AB6EF8E8B934A6DFD37 /* PeakProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5471028C67B62AA9ACFD249B /* PeakProtocol.swift */; };
+		7E735C266C6CAD072B005746 /* PeakDialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F1154A745230EE7232D9BE /* PeakDialView.swift */; };
+		89A811E78FDC2EC309F7A0FF /* LightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BCD655D16B55769C10F7130 /* LightsView.swift */; };
+		8CB1A1BF49A141C825A0D3E4 /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2632B53BC260CEBBAC82C4B0 /* SessionView.swift */; };
+		A00D8D41D656D5F01EDE788D /* PeakLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61AAF8D80BDE3440AC9D9D75 /* PeakLink.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		229183C2B0245F116382EC2C /* HeatSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeatSettings.swift; sourceTree = "<group>"; };
+		2632B53BC260CEBBAC82C4B0 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		26910E403B21DD20F166134B /* KeepAwake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwake.swift; sourceTree = "<group>"; };
+		53F1154A745230EE7232D9BE /* PeakDialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakDialView.swift; sourceTree = "<group>"; };
+		5471028C67B62AA9ACFD249B /* PeakProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakProtocol.swift; sourceTree = "<group>"; };
+		61AAF8D80BDE3440AC9D9D75 /* PeakLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakLink.swift; sourceTree = "<group>"; };
+		7BCD655D16B55769C10F7130 /* LightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightsView.swift; sourceTree = "<group>"; };
+		813C8EB1F56B9938D312FD4E /* PeakControlApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakControlApp.swift; sourceTree = "<group>"; };
+		8F19F6E5937C5D93FBF0CE8A /* PeakControl.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PeakControl.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B174BB7EAAC28E72FAAF288E /* PeakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeakView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		83F8FC4CA6E442014AEB4243 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				229183C2B0245F116382EC2C /* HeatSettings.swift */,
+				26910E403B21DD20F166134B /* KeepAwake.swift */,
+				7BCD655D16B55769C10F7130 /* LightsView.swift */,
+				813C8EB1F56B9938D312FD4E /* PeakControlApp.swift */,
+				53F1154A745230EE7232D9BE /* PeakDialView.swift */,
+				61AAF8D80BDE3440AC9D9D75 /* PeakLink.swift */,
+				5471028C67B62AA9ACFD249B /* PeakProtocol.swift */,
+				B174BB7EAAC28E72FAAF288E /* PeakView.swift */,
+				2632B53BC260CEBBAC82C4B0 /* SessionView.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		C0046CAC76EF54A30DB52851 = {
+			isa = PBXGroup;
+			children = (
+				83F8FC4CA6E442014AEB4243 /* Sources */,
+				CAC2C7B6AD730C89C82E7254 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CAC2C7B6AD730C89C82E7254 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8F19F6E5937C5D93FBF0CE8A /* PeakControl.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		88BD431C6F787545850831AD /* PeakControl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AF2827E6C5AAA023F4B5D6E6 /* Build configuration list for PBXNativeTarget "PeakControl" */;
+			buildPhases = (
+				DBF579E9136CA412B838BE40 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PeakControl;
+			packageProductDependencies = (
+			);
+			productName = PeakControl;
+			productReference = 8F19F6E5937C5D93FBF0CE8A /* PeakControl.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		42226E82B12E475E05839374 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					88BD431C6F787545850831AD = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9349CE54B92CDDD6CA3972C7 /* Build configuration list for PBXProject "PeakControl" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C0046CAC76EF54A30DB52851;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CAC2C7B6AD730C89C82E7254 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				88BD431C6F787545850831AD /* PeakControl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DBF579E9136CA412B838BE40 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				117124498FBF540FFD42132C /* HeatSettings.swift in Sources */,
+				1B2F371D7D7BD84C5FA83AAA /* KeepAwake.swift in Sources */,
+				89A811E78FDC2EC309F7A0FF /* LightsView.swift in Sources */,
+				1FA86114BE27E76707FD9F05 /* PeakControlApp.swift in Sources */,
+				7E735C266C6CAD072B005746 /* PeakDialView.swift in Sources */,
+				A00D8D41D656D5F01EDE788D /* PeakLink.swift in Sources */,
+				7CF82AB6EF8E8B934A6DFD37 /* PeakProtocol.swift in Sources */,
+				74FA337B5E7AE3FBF55F47FC /* PeakView.swift in Sources */,
+				8CB1A1BF49A141C825A0D3E4 /* SessionView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0CF24978887271108AD238E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		A31E54D9FCED7E4F0605B189 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.peakcontrol;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		E275056765FC8D8DD9FB2BC5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.peakcontrol;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		F1CB76E31679F8F238F15DEA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9349CE54B92CDDD6CA3972C7 /* Build configuration list for PBXProject "PeakControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1CB76E31679F8F238F15DEA /* Debug */,
+				0CF24978887271108AD238E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF2827E6C5AAA023F4B5D6E6 /* Build configuration list for PBXNativeTarget "PeakControl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E275056765FC8D8DD9FB2BC5 /* Debug */,
+				A31E54D9FCED7E4F0605B189 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 42226E82B12E475E05839374 /* Project object */;
+}

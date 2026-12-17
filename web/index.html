@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e0c">
+  <meta name="description" content="Set the temperature, start a heat and change the lights of a Puffco Peak Pro from your browser over Bluetooth.">
+  <title>Peak Control</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1><span class="mark" aria-hidden="true"></span>Peak Control</h1>
+    <div class="pill" id="pill" role="status"><span class="dot"></span><span id="pillText">Not connected</span></div>
+  </header>
+
+  <main>
+    <section class="card dial-card" aria-label="Temperature and heat">
+      <div class="dial-wrap">
+        <svg id="dial" class="dial" viewBox="0 0 300 300" role="slider" tabindex="0"
+             aria-label="Target temperature" aria-valuemin="400" aria-valuemax="620" aria-valuenow="495">
+          <path id="track" class="track" />
+          <path id="fill" class="fill" />
+          <circle id="knob" class="knob" r="11" />
+          <g class="ticks" id="ticks"></g>
+        </svg>
+        <div class="centre">
+          <div id="lineA" class="line-a">Not connected</div>
+          <div id="big" class="big">495°</div>
+          <div id="lineB" class="line-b">50 s session</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="heatBtn" class="btn primary big-btn" disabled>Heat</button>
+        <button id="stopBtn" class="btn danger big-btn" hidden>Stop</button>
+      </div>
+
+      <div class="presets" id="presets" role="group" aria-label="Presets"></div>
+
+      <div class="steppers">
+        <div class="stepper" role="group" aria-label="Temperature">
+          <span class="label">Temperature</span>
+          <button class="round" data-step="temp" data-by="-5" aria-label="5 degrees less">−</button>
+          <output id="tempOut">495°F</output>
+          <button class="round" data-step="temp" data-by="5" aria-label="5 degrees more">+</button>
+        </div>
+        <div class="stepper" role="group" aria-label="Session length">
+          <span class="label">Session</span>
+          <button class="round" data-step="time" data-by="-5" aria-label="5 seconds less">−</button>
+          <output id="timeOut">50 s</output>
+          <button class="round" data-step="time" data-by="5" aria-label="5 seconds more">+</button>
+        </div>
+      </div>
+      <p class="small muted" id="savedNote">Changes are saved on the Peak a second after you stop, so its own button heats to them too.</p>
+    </section>
+
+    <div class="side">
+      <section class="card connect-card" id="connectCard" aria-live="polite">
+        <h2 id="headline">Not connected</h2>
+        <p id="hint" class="muted">Wake the Peak, then press Find Peak.</p>
+        <div class="row">
+          <button id="findBtn" class="btn primary">Find Peak</button>
+          <button id="reconnectBtn" class="btn" hidden>Reconnect</button>
+          <button id="disconnectBtn" class="btn" hidden>Disconnect</button>
+        </div>
+        <div class="row links">
+          <button id="allBtn" class="linkish">Peak not in the list? Show all devices</button>
+          <button id="demoBtn" class="linkish">Try the demo</button>
+        </div>
+        <div id="unsupported" class="warn" hidden></div>
+        <dl class="facts" id="facts" hidden>
+          <div><dt>Peak</dt><dd id="factName">–</dd></div>
+          <div><dt>Battery</dt><dd id="factBattery">–</dd></div>
+          <div><dt>Chamber</dt><dd id="factChamber">–</dd></div>
+          <div><dt>Firmware</dt><dd id="factFirmware">–</dd></div>
+        </dl>
+      </section>
+
+      <section class="card lights-card" aria-label="Lights">
+        <div class="lights-head">
+          <h2>Lights</h2>
+          <div class="segmented" role="group" aria-label="Lights on or off">
+            <button id="lightsOffBtn" aria-pressed="false">Off</button>
+            <button id="lightsOnBtn" aria-pressed="false">Colour</button>
+          </div>
+        </div>
+        <div class="lights-body">
+          <div id="wheel" class="wheel" role="slider" tabindex="0" aria-label="Light colour" aria-valuemin="0" aria-valuemax="359">
+            <div id="wheelDot" class="wheel-dot"></div>
+          </div>
+          <div class="lights-side">
+            <div class="swatch-row"><span id="swatch" class="swatch"></span><span id="lightLabel">#2FE08A · Solid</span></div>
+            <div class="segmented patterns" id="patterns" role="group" aria-label="Pattern"></div>
+            <label class="check"><input type="checkbox" id="glowChk"> Keep glowing while idle (2 hours)</label>
+            <p id="lightsStatus" class="small muted" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="small muted">The colour shows on the idle Peak and during its session. Off turns its lights off (stealth). Your last choice is remembered in this browser.</p>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>Connection log</summary>
+          <div class="row"><button id="copyLogBtn" class="btn small-btn">Copy log</button></div>
+          <pre id="log" class="log"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Works in Chrome or Edge on Mac, Windows, ChromeOS and Android. On iPhone, open it in a Bluetooth browser such as Bluefy. Everything happens in this browser: nothing is sent to a server.</p>
+    <p>Not made by or affiliated with Puffco. The unlock steps come from the open-source <a href="https://github.com/Fr0st3h/PuffcoBLE" rel="noopener">PuffcoBLE</a> project (MIT licence).</p>
+  </footer>
+</body>
+</html>

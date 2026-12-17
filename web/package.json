@@ -1,0 +1,6 @@
+{
+  "name": "peak-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "node test/check.mjs" }
+}
