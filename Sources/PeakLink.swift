@@ -370,6 +370,17 @@ final class PeakLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
     }
     #endif
 
+    /// The Peak has reached temperature: three strong taps about half a second apart, so it's
+    /// felt even with the wrist down (the keep-running session keeps the app awake while it heats).
+    private func readyAlert() {
+        add("Ready: three taps on the wrist")
+        for (n, delay) in [0.0, 0.55, 1.1].enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                WKInterfaceDevice.current().play(n == 2 ? .success : .notification)
+            }
+        }
+    }
+
     private func enqueueLights(off: Bool) {
         queue.append(.write(path: PeakProtocol.Path.stealth, data: Data([off ? 1 : 0]), note: off ? "Peak lights off" : "Peak lights on"))
         // The PeakDial firmware also switches the ambient glow (lantern) off when it goes dark.
@@ -878,6 +889,8 @@ final class PeakLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
                 // A new phase: the next timer readings are logged once, to see what they count.
                 sessionElapsed = nil
                 if state == 8 { activeSince = Date() }
+                // Heating just finished: the Peak is at temperature and ready to use.
+                if state == 8, heatState == 7 { readyAlert() }
                 if state != 7 && state != 8 { sessionTotal = nil; activeSince = nil }
             }
             heatState = state
