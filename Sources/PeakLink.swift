@@ -353,7 +353,8 @@ final class PeakLink: NSObject, ObservableObject, CBCentralManagerDelegate, CBPe
         verdict = "PASS"
         battery = 69
         firmware = "33"
-        profileTargetF = 495
+        // `demoTarget` picks the demo's target temperature (screenshots of each colour zone).
+        profileTargetF = UserDefaults.standard.object(forKey: "demoTarget") as? Int ?? 495
         profileSeconds = 50
         lightsOff = false
         switch kind {

@@ -30,16 +30,14 @@ struct PeakDialView: View {
             }
         }
         .toolbar {
-            // The top left can hold a close button when this screen is shown as a cover, and watchOS shows one
-            // button per top corner, so the Peak's details sit in the bottom-left corner.
+            // Lights across from the battery at the top, so the wide Heat button has the bottom to itself.
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showLights = true } label: { lightsLabel }
                     .accessibilityLabel("Lights")
             }
-            ToolbarItemGroup(placement: .bottomBar) {
+            ToolbarItem(placement: .topBarLeading) {
                 Button { showPeak = true } label: { batteryLabel }
                     .accessibilityLabel(link.battery.map { "Peak battery \($0) percent. Peak details." } ?? "Peak details")
-                Spacer()
             }
         }
         .onChange(of: link.profileTargetF) { _, value in
@@ -58,17 +56,17 @@ struct PeakDialView: View {
 
     private var face: some View {
         GeometryReader { geo in
-            let d = min(geo.size.width - 6, geo.size.height * 0.93)
+            let d = min(geo.size.width - 10, geo.size.height * 0.80)
             VStack(spacing: 0) {
                 ZStack {
-                    Dial(fraction: fraction, color: dialColor, fillOpacity: adjusting ? 1 : 0.55)
+                    Dial(fraction: fraction, cooling: link.heatState == 9, bright: adjusting)
                     centre(d)
                 }
                 .frame(width: d, height: d)
 
                 heatButton
-                    .frame(width: d * 0.58)
-                    .offset(y: -d * 0.17)
+                    .frame(width: geo.size.width - 8)
+                    .offset(y: -d * 0.12)
             }
             .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
         }
@@ -100,7 +98,7 @@ struct PeakDialView: View {
             Text("\(targetF)°")
                 .font(.system(size: d * 0.27, weight: .semibold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(adjusting ? accent : .white)
+                .foregroundStyle(adjusting ? Gauge.zone(targetF) : .white)
                 .contentTransition(.numericText(value: Double(targetF)))
                 .animation(.snappy(duration: 0.15), value: targetF)
                 .accessibilityLabel("Target \(targetF) degrees. Turn the crown to change it.")
@@ -111,10 +109,10 @@ struct PeakDialView: View {
                     Image(systemName: "chevron.right").font(.system(size: 9, weight: .bold))
                 }
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(accent)
+                .foregroundStyle(.white.opacity(0.9))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 3)
-                .background(Capsule().fill(Color.white.opacity(0.12)))
+                .background(Capsule().fill(Color.white.opacity(0.14)))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Session \(targetSeconds) seconds. Presets and session length.")
@@ -125,10 +123,13 @@ struct PeakDialView: View {
     private var heatButton: some View {
         Button(action: heat) {
             Text(starting ? "Starting…" : "Heat")
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity, minHeight: 38)
-                .background(Capsule().fill(starting ? accent.opacity(0.45) : accent))
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity, minHeight: 42)
+                .background(Capsule().fill(LinearGradient(colors: [Gauge.zone(targetF).opacity(0.42), Gauge.zone(targetF).opacity(0.16)],
+                                                          startPoint: .top, endPoint: .bottom)))
+                .overlay(Capsule().strokeBorder(Gauge.zone(targetF).opacity(starting ? 0.35 : 0.85), lineWidth: 1.2))
+                .shadow(color: Gauge.zone(targetF).opacity(starting ? 0.15 : 0.45), radius: 6)
         }
         .buttonStyle(.plain)
         .disabled(starting)
@@ -139,14 +140,12 @@ struct PeakDialView: View {
         Double(targetF - HeatSettings.tempRange.lowerBound) / Double(HeatSettings.tempRange.count - 1)
     }
 
-    private var dialColor: Color { link.heatState == 9 ? cooling : accent }
-
     private var lineA: (text: String, color: Color) {
-        if adjusting { return ("Set temp", accent) }
+        if adjusting { return ("Set temp", Gauge.zone(targetF)) }
         if starting { return ("Starting heat", .orange) }
         if let b = link.battery, b <= 10 { return ("Peak battery \(b)%", .red) }
         if link.heatState == 9 { return ("Cooling · \(link.chamberF.map { "\($0)°" } ?? "")", cooling) }
-        return (HeatSettings.label(tempF: targetF, seconds: targetSeconds), .secondary)
+        return (HeatSettings.label(tempF: targetF, seconds: targetSeconds), Gauge.zone(targetF))
     }
 
     private func turned(to value: Double) {
@@ -246,35 +245,66 @@ struct PeakDialView: View {
     }
 }
 
-/// The 270° track from 400° (bottom left) round to 620° (bottom right), with a tick every 20°,
-/// filled up to the target and a marker on it.
+/// The colours of the gauge look (Higgsfield concept 2). The scale runs green at the lower temperatures,
+/// amber in the middle and red at the top; the bead, label, glow and Heat button take the colour of the
+/// zone the target is in. The colours only say cooler or hotter; no temperature is labelled safe.
+enum Gauge {
+    static let green = Color(red: 0x2F / 255, green: 0xE0 / 255, blue: 0x8A / 255)
+    static let amber = Color(red: 1.00, green: 0.74, blue: 0.42)
+    static let ember = Color(red: 1.00, green: 0.52, blue: 0.16)
+    static let red = Color(red: 1.00, green: 0.25, blue: 0.14)
+    static let cool = Color(red: 0x26 / 255, green: 0xD7 / 255, blue: 0xEE / 255)
+    /// Green up to 480°F, amber by about 530°F, red from about 580°F (fractions of the 400–620°F scale).
+    static let heat = Gradient(stops: [.init(color: green, location: 0), .init(color: green, location: 0.36),
+                                       .init(color: amber, location: 0.59), .init(color: ember, location: 0.70),
+                                       .init(color: red, location: 0.82), .init(color: red, location: 1)])
+
+    /// The colour of the zone a target temperature is in.
+    static func zone(_ fahrenheit: Int) -> Color {
+        switch fahrenheit {
+        case ..<485: return green
+        case ..<545: return ember
+        default: return red
+        }
+    }
+    static let cooling = Gradient(colors: [Color(red: 0.62, green: 0.94, blue: 1.0), cool])
+}
+
+/// The 270° gauge from 400° (bottom left) round to 620° (bottom right): the whole scale glows faintly in
+/// heat colours, the part up to the target glows fully, notches cut across it every 10°, and a bright bead
+/// sits on the target.
 private struct Dial: View {
     let fraction: Double
-    let color: Color
-    let fillOpacity: Double
+    let cooling: Bool
+    let bright: Bool
 
     var body: some View {
         GeometryReader { geo in
             let size = min(geo.size.width, geo.size.height)
-            let line = max(6, size * 0.055)
-            let r = (size - line) / 2
+            let line = max(7, size * 0.075)
+            let r = (size - line) / 2 - 2
             let c = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
             let f = min(1, max(0, fraction))
+            let paint = AngularGradient(gradient: cooling ? Gauge.cooling : Gauge.heat, center: .center,
+                                        startAngle: .degrees(135), endAngle: .degrees(405))
+            let glow = cooling ? Gauge.cool : Gauge.zone(400 + Int((f * 220).rounded()))
             ZStack {
-                arc(to: 1, line: line).stroke(Color.white.opacity(0.14), style: StrokeStyle(lineWidth: line, lineCap: .round))
-                arc(to: f, line: line).stroke(color.opacity(fillOpacity), style: StrokeStyle(lineWidth: line, lineCap: .round))
+                arc(to: 1, r: r).stroke(paint, style: StrokeStyle(lineWidth: line, lineCap: .round)).opacity(0.24)
+                arc(to: f, r: r).stroke(paint, style: StrokeStyle(lineWidth: line, lineCap: .round))
+                    .shadow(color: glow.opacity(bright ? 0.9 : 0.55), radius: bright ? 7 : 4)
                 Path { p in
-                    for t in stride(from: 400, through: 620, by: 20) {
+                    for t in stride(from: 410, through: 610, by: 10) {
                         let a = Self.angle((Double(t) - 400) / 220)
-                        p.move(to: point(c, r - line * 1.2, a))
-                        p.addLine(to: point(c, r - line * 1.75, a))
+                        p.move(to: point(c, r - line * 0.5, a))
+                        p.addLine(to: point(c, r + line * 0.5, a))
                     }
                 }
-                .stroke(Color.white.opacity(0.28), style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
+                .stroke(Color.black.opacity(0.6), style: StrokeStyle(lineWidth: 1.3))
                 Circle()
-                    .fill(Color.black)
-                    .overlay(Circle().stroke(color, lineWidth: line * 0.42))
+                    .fill(RadialGradient(colors: [.white, glow], center: .center, startRadius: 0, endRadius: line))
+                    .overlay(Circle().stroke(glow, lineWidth: line * 0.25))
                     .frame(width: line * 1.7, height: line * 1.7)
+                    .shadow(color: glow.opacity(0.9), radius: 6)
                     .position(point(c, r, Self.angle(f)))
             }
             .animation(.snappy(duration: 0.15), value: f)
@@ -282,17 +312,33 @@ private struct Dial: View {
         .accessibilityHidden(true)
     }
 
-    private func arc(to f: Double, line: CGFloat) -> some Shape {
-        Circle()
-            .inset(by: line / 2)
-            .trim(from: 0, to: 0.75 * f)
-            .rotation(.degrees(135))
+    private func arc(to f: Double, r: CGFloat) -> some Shape {
+        ArcShape(radius: r, fraction: f)
     }
 
     private static func angle(_ f: Double) -> Double { (135 + 270 * f) * .pi / 180 }
 
     private func point(_ c: CGPoint, _ radius: CGFloat, _ a: Double) -> CGPoint {
         CGPoint(x: c.x + radius * cos(a), y: c.y + radius * sin(a))
+    }
+}
+
+/// An arc of the gauge, from 135° clockwise through `fraction` of 270°.
+private struct ArcShape: Shape {
+    let radius: CGFloat
+    var fraction: Double
+
+    var animatableData: Double {
+        get { fraction }
+        set { fraction = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        guard fraction > 0.001 else { return p }
+        p.addArc(center: CGPoint(x: rect.midX, y: rect.midY), radius: radius,
+                 startAngle: .degrees(135), endAngle: .degrees(135 + 270 * fraction), clockwise: false)
+        return p
     }
 }
 
